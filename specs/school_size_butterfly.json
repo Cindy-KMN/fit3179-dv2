@@ -1,0 +1,235 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Butterfly chart: how big are government and non-government schools? (2025, share of schools in each size band)",
+  "width": "container",
+  "height": 300,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "params": [
+    {
+      "name": "lv",
+      "value": "Secondary",
+      "bind": {
+        "input": "radio",
+        "options": [
+          "Primary",
+          "Secondary",
+          "Combined"
+        ],
+        "name": "School level: "
+      }
+    }
+  ],
+  "data": {
+    "url": "data/size_bands.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.state == 'AUS' && datum.year == 2025 && datum.group != 'All' && datum.level == lv"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "schools",
+          "as": "total"
+        }
+      ],
+      "groupby": [
+        "group"
+      ]
+    },
+    {
+      "calculate": "datum.schools / datum.total * 100",
+      "as": "pct"
+    },
+    {
+      "calculate": "datum.group == 'Government' ? -datum.pct : datum.pct",
+      "as": "signed"
+    },
+    {
+      "calculate": "toNumber(split(replace(datum.band, '+', ''), '–')[0])",
+      "as": "start"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "band",
+      "type": "nominal",
+      "sort": {
+        "field": "start",
+        "op": "min"
+      },
+      "axis": {
+        "title": "Students enrolled at the school",
+        "domain": false,
+        "ticks": false,
+        "labelPadding": 6
+      }
+    },
+    "x": {
+      "field": "signed",
+      "type": "quantitative",
+      "scale": {
+        "domain": [
+          -45,
+          45
+        ]
+      },
+      "axis": {
+        "title": "Share of schools in the group (%)",
+        "labelExpr": "abs(datum.value) + '%'",
+        "values": [
+          -40,
+          -20,
+          0,
+          20,
+          40
+        ]
+      }
+    },
+    "color": {
+      "field": "group",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Government",
+          "Non-government"
+        ],
+        "range": [
+          "#257de0",
+          "#4a5568"
+        ]
+      },
+      "legend": {
+        "title": null,
+        "orient": "top",
+        "direction": "horizontal",
+        "symbolSize": 140
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "height": {
+          "band": 0.78
+        }
+      },
+      "encoding": {
+        "tooltip": [
+          {
+            "field": "group",
+            "title": "Type"
+          },
+          {
+            "field": "band",
+            "title": "Students"
+          },
+          {
+            "field": "schools",
+            "title": "Schools"
+          },
+          {
+            "field": "pct",
+            "title": "Share of group (%)",
+            "format": ".1f"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.signed < 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "right",
+        "dx": -5,
+        "fontSize": 12,
+        "color": "#191919"
+      },
+      "encoding": {
+        "text": {
+          "field": "pct",
+          "type": "quantitative",
+          "format": ".0f"
+        },
+        "color": {
+          "value": "#191919"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.signed >= 0"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 12,
+        "color": "#191919"
+      },
+      "encoding": {
+        "text": {
+          "field": "pct",
+          "type": "quantitative",
+          "format": ".0f"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

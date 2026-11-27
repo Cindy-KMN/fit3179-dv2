@@ -1,0 +1,249 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Small multiples: number of schools by level and type, indexed to 2010 = 100",
+  "data": {
+    "url": "data/school_counts.csv"
+  },
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "schools",
+          "as": "n"
+        }
+      ],
+      "groupby": [
+        "year",
+        "sector",
+        "type"
+      ]
+    },
+    {
+      "window": [
+        {
+          "op": "first_value",
+          "field": "n",
+          "as": "base"
+        }
+      ],
+      "groupby": [
+        "sector",
+        "type"
+      ],
+      "sort": [
+        {
+          "field": "year"
+        }
+      ],
+      "frame": [
+        null,
+        0
+      ]
+    },
+    {
+      "calculate": "datum.n / datum.base * 100",
+      "as": "index"
+    }
+  ],
+  "width": 168,
+  "height": 230,
+  "facet": {
+    "column": {
+      "field": "type",
+      "type": "nominal",
+      "sort": [
+        "Primary",
+        "Secondary",
+        "Combined",
+        "Special"
+      ],
+      "title": null
+    }
+  },
+  "spec": {
+    "layer": [
+      {
+        "mark": {
+          "type": "rule",
+          "color": "#c9c5ba",
+          "strokeDash": [
+            3,
+            3
+          ]
+        },
+        "encoding": {
+          "y": {
+            "datum": 100,
+            "scale": {
+              "zero": false
+            }
+          }
+        }
+      },
+      {
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.2
+        },
+        "encoding": {
+          "x": {
+            "field": "year",
+            "type": "quantitative",
+            "axis": {
+              "format": "d",
+              "title": null,
+              "values": [
+                2010,
+                2025
+              ],
+              "grid": false
+            },
+            "scale": {
+              "domain": [
+                2010,
+                2025
+              ]
+            }
+          },
+          "y": {
+            "field": "index",
+            "type": "quantitative",
+            "axis": {
+              "title": "Schools (2010 = 100)"
+            },
+            "scale": {
+              "zero": false
+            }
+          },
+          "color": {
+            "field": "sector",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Government",
+                "Catholic",
+                "Independent"
+              ],
+              "range": [
+                "#257de0",
+                "#f47230",
+                "#00b894"
+              ]
+            },
+            "legend": {
+              "title": null,
+              "orient": "top",
+              "direction": "horizontal",
+              "symbolSize": 140
+            }
+          },
+          "tooltip": [
+            {
+              "field": "sector",
+              "title": "Type"
+            },
+            {
+              "field": "type",
+              "title": "Level"
+            },
+            {
+              "field": "year",
+              "title": "Year",
+              "format": "d"
+            },
+            {
+              "field": "n",
+              "title": "Schools"
+            },
+            {
+              "field": "index",
+              "title": "Index (2010 = 100)",
+              "format": ".0f"
+            }
+          ]
+        }
+      },
+      {
+        "transform": [
+          {
+            "filter": "datum.sector == 'Independent' && datum.year == 2025"
+          },
+          {
+            "calculate": "'Independent schools: ' + format(datum.index - 100, '+.0f') + '% since 2010'",
+            "as": "lab"
+          }
+        ],
+        "mark": {
+          "type": "text",
+          "align": "center",
+          "baseline": "bottom",
+          "fontSize": 12.5,
+          "fontWeight": "bold",
+          "color": "#00846a"
+        },
+        "encoding": {
+          "x": {
+            "value": 84
+          },
+          "y": {
+            "value": -6
+          },
+          "text": {
+            "field": "lab"
+          }
+        }
+      }
+    ]
+  },
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  },
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

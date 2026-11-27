@@ -1,0 +1,512 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Every Australian school as a dot, coloured by type; click the legend to isolate one type",
+  "width": "container",
+  "height": 430,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/australia_states.geojson",
+        "format": {
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#ece8de",
+        "stroke": "white",
+        "strokeWidth": 0.8
+      }
+    },
+    {
+      "data": {
+        "url": "data/schools.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.lon > 112 && datum.lon < 154 && datum.lat < -9"
+        },
+        {
+          "calculate": "datum.sector == 'Government' ? 0 : datum.sector == 'Catholic' ? 1 : 2",
+          "as": "ord"
+        }
+      ],
+      "params": [
+        {
+          "name": "sec",
+          "select": {
+            "type": "point",
+            "fields": [
+              "sector"
+            ]
+          },
+          "bind": "legend"
+        }
+      ],
+      "mark": {
+        "type": "circle",
+        "size": 9,
+        "stroke": null
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "sector",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Government",
+              "Catholic",
+              "Independent"
+            ],
+            "range": [
+              "#257de0",
+              "#f47230",
+              "#00b894"
+            ]
+          },
+          "legend": {
+            "title": "Click a type to isolate it",
+            "orient": "bottom",
+            "direction": "horizontal",
+            "symbolSize": 120
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "sec",
+            "value": 0.7
+          },
+          "value": 0.05
+        },
+        "order": {
+          "field": "ord",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "name",
+            "title": "School"
+          },
+          {
+            "field": "suburb",
+            "title": "Suburb"
+          },
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "sector",
+            "title": "Type"
+          },
+          {
+            "field": "enrolments",
+            "title": "Students",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Sydney",
+            "lon": 151.21,
+            "lat": -33.87,
+            "side": "r"
+          },
+          {
+            "name": "Brisbane",
+            "lon": 153.03,
+            "lat": -27.47,
+            "side": "r"
+          },
+          {
+            "name": "Melbourne",
+            "lon": 144.96,
+            "lat": -37.81,
+            "side": "l"
+          },
+          {
+            "name": "Adelaide",
+            "lon": 138.6,
+            "lat": -34.93,
+            "side": "l"
+          },
+          {
+            "name": "Perth",
+            "lon": 115.86,
+            "lat": -31.95,
+            "side": "l"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'r'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12.5,
+        "fontWeight": "bold",
+        "align": "left",
+        "dx": 8,
+        "baseline": "middle",
+        "color": "white",
+        "stroke": "white",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Sydney",
+            "lon": 151.21,
+            "lat": -33.87,
+            "side": "r"
+          },
+          {
+            "name": "Brisbane",
+            "lon": 153.03,
+            "lat": -27.47,
+            "side": "r"
+          },
+          {
+            "name": "Melbourne",
+            "lon": 144.96,
+            "lat": -37.81,
+            "side": "l"
+          },
+          {
+            "name": "Adelaide",
+            "lon": 138.6,
+            "lat": -34.93,
+            "side": "l"
+          },
+          {
+            "name": "Perth",
+            "lon": 115.86,
+            "lat": -31.95,
+            "side": "l"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'r'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12.5,
+        "fontWeight": "bold",
+        "align": "left",
+        "dx": 8,
+        "baseline": "middle",
+        "color": "#191919"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Sydney",
+            "lon": 151.21,
+            "lat": -33.87,
+            "side": "r"
+          },
+          {
+            "name": "Brisbane",
+            "lon": 153.03,
+            "lat": -27.47,
+            "side": "r"
+          },
+          {
+            "name": "Melbourne",
+            "lon": 144.96,
+            "lat": -37.81,
+            "side": "l"
+          },
+          {
+            "name": "Adelaide",
+            "lon": 138.6,
+            "lat": -34.93,
+            "side": "l"
+          },
+          {
+            "name": "Perth",
+            "lon": 115.86,
+            "lat": -31.95,
+            "side": "l"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'l'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12.5,
+        "fontWeight": "bold",
+        "align": "right",
+        "dx": -8,
+        "baseline": "middle",
+        "color": "white",
+        "stroke": "white",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Sydney",
+            "lon": 151.21,
+            "lat": -33.87,
+            "side": "r"
+          },
+          {
+            "name": "Brisbane",
+            "lon": 153.03,
+            "lat": -27.47,
+            "side": "r"
+          },
+          {
+            "name": "Melbourne",
+            "lon": 144.96,
+            "lat": -37.81,
+            "side": "l"
+          },
+          {
+            "name": "Adelaide",
+            "lon": 138.6,
+            "lat": -34.93,
+            "side": "l"
+          },
+          {
+            "name": "Perth",
+            "lon": 115.86,
+            "lat": -31.95,
+            "side": "l"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'l'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12.5,
+        "fontWeight": "bold",
+        "align": "right",
+        "dx": -8,
+        "baseline": "middle",
+        "color": "#191919"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Huge middle: very few schools",
+            "lon": 129.5,
+            "lat": -24.5,
+            "side": "r"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'r'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12.5,
+        "fontWeight": "normal",
+        "align": "left",
+        "dx": 8,
+        "baseline": "middle",
+        "fontStyle": "italic",
+        "color": "white",
+        "stroke": "white",
+        "strokeWidth": 4,
+        "strokeJoin": "round"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "name": "Huge middle: very few schools",
+            "lon": 129.5,
+            "lat": -24.5,
+            "side": "r"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.side == 'r'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "fontSize": 12.5,
+        "fontWeight": "normal",
+        "align": "left",
+        "dx": 8,
+        "baseline": "middle",
+        "fontStyle": "italic",
+        "color": "#5b5b5b"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "name"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

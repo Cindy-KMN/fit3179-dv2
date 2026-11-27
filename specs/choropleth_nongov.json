@@ -1,0 +1,245 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Share of students in non-government schools by state, with a year slider",
+  "width": "container",
+  "height": 430,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "params": [
+    {
+      "name": "yr",
+      "value": 2025,
+      "bind": {
+        "input": "range",
+        "min": 2006,
+        "max": 2025,
+        "step": 1,
+        "name": "Year: "
+      }
+    }
+  ],
+  "data": {
+    "url": "data/nongov_share.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "share": "number",
+        "year": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "filter": "datum.year == yr"
+    },
+    {
+      "lookup": "state",
+      "from": {
+        "data": {
+          "url": "data/australia_states.geojson",
+          "format": {
+            "property": "features"
+          }
+        },
+        "key": "properties.code"
+      },
+      "as": "geo"
+    },
+    {
+      "lookup": "state",
+      "from": {
+        "data": {
+          "values": [
+            {
+              "code": "NSW",
+              "lon": 146.9,
+              "lat": -32.6
+            },
+            {
+              "code": "VIC",
+              "lon": 144.6,
+              "lat": -37.0
+            },
+            {
+              "code": "QLD",
+              "lon": 144.4,
+              "lat": -22.6
+            },
+            {
+              "code": "SA",
+              "lon": 135.0,
+              "lat": -30.0
+            },
+            {
+              "code": "WA",
+              "lon": 122.0,
+              "lat": -25.5
+            },
+            {
+              "code": "TAS",
+              "lon": 146.6,
+              "lat": -42.1
+            },
+            {
+              "code": "NT",
+              "lon": 133.3,
+              "lat": -19.4
+            },
+            {
+              "code": "ACT",
+              "lon": 152.6,
+              "lat": -35.5
+            }
+          ]
+        },
+        "key": "code",
+        "fields": [
+          "lon",
+          "lat"
+        ]
+      }
+    },
+    {
+      "calculate": "datum.state + ' ' + format(datum.share, '.0%')",
+      "as": "label"
+    }
+  ],
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "geoshape",
+        "stroke": "white",
+        "strokeWidth": 1.2
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "share",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0.25,
+              0.35,
+              0.45
+            ],
+            "range": [
+              "#cce3fd",
+              "#338ced",
+              "#0e3d7e"
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "title": "Students in non-government schools",
+            "format": "%",
+            "orient": "bottom",
+            "gradientLength": 260,
+            "values": [
+              0.25,
+              0.3,
+              0.35,
+              0.4,
+              0.45
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "year",
+            "title": "Year",
+            "format": "d"
+          },
+          {
+            "field": "share",
+            "title": "In non-government schools",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "longitude": {
+          "field": "lon",
+          "type": "quantitative"
+        },
+        "latitude": {
+          "field": "lat",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.share > 0.35 && datum.state != 'ACT'",
+            "value": "white"
+          },
+          "value": "#191919"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

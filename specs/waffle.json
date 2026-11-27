@@ -1,0 +1,103 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "100 students: who goes to which kind of school (2025)",
+  "width": 300,
+  "height": 300,
+  "data": {
+    "url": "data/waffle.csv"
+  },
+  "mark": {
+    "type": "square",
+    "size": 700,
+    "filled": true,
+    "opacity": 1
+  },
+  "encoding": {
+    "x": {
+      "field": "x",
+      "type": "ordinal",
+      "axis": null
+    },
+    "y": {
+      "field": "y",
+      "type": "ordinal",
+      "axis": null,
+      "scale": {
+        "reverse": true
+      }
+    },
+    "color": {
+      "field": "sector",
+      "type": "nominal",
+      "scale": {
+        "domain": [
+          "Government",
+          "Catholic",
+          "Independent"
+        ],
+        "range": [
+          "#257de0",
+          "#f47230",
+          "#00b894"
+        ]
+      },
+      "legend": {
+        "title": null,
+        "orient": "bottom",
+        "direction": "horizontal",
+        "symbolSize": 160
+      }
+    },
+    "tooltip": [
+      {
+        "field": "sector",
+        "title": "Type of school"
+      }
+    ]
+  },
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

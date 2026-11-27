@@ -1,0 +1,81 @@
+state,affiliation,remoteness,fte
+NSW,Government,Major Cities,591419.3
+NSW,Government,Inner Regional,143546.0
+NSW,Government,Outer Regional,35065.8
+NSW,Government,Remote,2615.2
+NSW,Government,Very Remote,731.0
+NSW,Non-government,Major Cities,378176.7
+NSW,Non-government,Inner Regional,91939.4
+NSW,Non-government,Outer Regional,12678.2
+NSW,Non-government,Remote,700.6
+NSW,Non-government,Very Remote,185.0
+VIC,Government,Major Cities,518898.4
+VIC,Government,Inner Regional,120741.6
+VIC,Government,Outer Regional,25693.0
+VIC,Government,Remote,349.9
+VIC,Government,Very Remote,0.0
+VIC,Non-government,Major Cities,311904.1
+VIC,Non-government,Inner Regional,75982.0
+VIC,Non-government,Outer Regional,9015.3
+VIC,Non-government,Remote,37.0
+VIC,Non-government,Very Remote,0.0
+QLD,Government,Major Cities,368659.5
+QLD,Government,Inner Regional,103881.3
+QLD,Government,Outer Regional,76132.6
+QLD,Government,Remote,7280.3
+QLD,Government,Very Remote,7069.3
+QLD,Non-government,Major Cities,217168.7
+QLD,Non-government,Inner Regional,60808.2
+QLD,Non-government,Outer Regional,43609.4
+QLD,Non-government,Remote,2105.0
+QLD,Non-government,Very Remote,1002.0
+SA,Government,Major Cities,127664.5
+SA,Government,Inner Regional,15717.1
+SA,Government,Outer Regional,22423.3
+SA,Government,Remote,4998.3
+SA,Government,Very Remote,2080.8
+SA,Non-government,Major Cities,94498.9
+SA,Non-government,Inner Regional,6517.1
+SA,Non-government,Outer Regional,7939.3
+SA,Non-government,Remote,1962.4
+SA,Non-government,Very Remote,133.6
+WA,Government,Major Cities,238688.3
+WA,Government,Inner Regional,25041.4
+WA,Government,Outer Regional,21397.6
+WA,Government,Remote,13019.4
+WA,Government,Very Remote,8030.0
+WA,Non-government,Major Cities,133878.4
+WA,Non-government,Inner Regional,12445.6
+WA,Non-government,Outer Regional,9559.5
+WA,Non-government,Remote,2419.0
+WA,Non-government,Very Remote,1585.0
+TAS,Government,Major Cities,0.0
+TAS,Government,Inner Regional,32694.5
+TAS,Government,Outer Regional,18806.9
+TAS,Government,Remote,489.6
+TAS,Government,Very Remote,255.0
+TAS,Non-government,Major Cities,0.0
+TAS,Non-government,Inner Regional,21646.1
+TAS,Non-government,Outer Regional,6010.9
+TAS,Non-government,Remote,106.0
+TAS,Non-government,Very Remote,0.0
+NT,Government,Major Cities,0.0
+NT,Government,Inner Regional,0.0
+NT,Government,Outer Regional,17029.4
+NT,Government,Remote,4580.4
+NT,Government,Very Remote,7002.5
+NT,Non-government,Major Cities,0.0
+NT,Non-government,Inner Regional,0.0
+NT,Non-government,Outer Regional,7393.0
+NT,Non-government,Remote,3306.1
+NT,Non-government,Very Remote,554.0
+ACT,Government,Major Cities,46044.7
+ACT,Government,Inner Regional,60.0
+ACT,Government,Outer Regional,0.0
+ACT,Government,Remote,0.0
+ACT,Government,Very Remote,0.0
+ACT,Non-government,Major Cities,31651.9
+ACT,Non-government,Inner Regional,0.0
+ACT,Non-government,Outer Regional,0.0
+ACT,Non-government,Remote,0.0
+ACT,Non-government,Very Remote,0.0

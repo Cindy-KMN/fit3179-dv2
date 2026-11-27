@@ -1,0 +1,136 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Box plots of school size (number of students) by school type and level",
+  "data": {
+    "url": "data/schools.csv"
+  },
+  "transform": [
+    {
+      "filter": "datum.type != 'Special'"
+    }
+  ],
+  "width": 125,
+  "height": 300,
+  "facet": {
+    "column": {
+      "field": "type",
+      "type": "nominal",
+      "sort": [
+        "Primary",
+        "Secondary",
+        "Combined"
+      ],
+      "title": null
+    }
+  },
+  "spec": {
+    "mark": {
+      "type": "boxplot",
+      "extent": 1.5,
+      "size": 26,
+      "median": {
+        "color": "white",
+        "strokeWidth": 2
+      },
+      "outliers": {
+        "size": 14,
+        "opacity": 0.45
+      },
+      "ticks": true
+    },
+    "encoding": {
+      "x": {
+        "field": "sector",
+        "type": "nominal",
+        "sort": [
+          "Government",
+          "Catholic",
+          "Independent"
+        ],
+        "axis": {
+          "title": null,
+          "labelAngle": -40,
+          "labelFontSize": 11
+        }
+      },
+      "y": {
+        "field": "enrolments",
+        "type": "quantitative",
+        "title": "Students at the school",
+        "axis": {
+          "title": "Students at the school"
+        },
+        "scale": {
+          "zero": true
+        }
+      },
+      "color": {
+        "field": "sector",
+        "type": "nominal",
+        "scale": {
+          "domain": [
+            "Government",
+            "Catholic",
+            "Independent"
+          ],
+          "range": [
+            "#257de0",
+            "#f47230",
+            "#00b894"
+          ]
+        },
+        "legend": null
+      }
+    }
+  },
+  "resolve": {
+    "scale": {
+      "y": "independent"
+    }
+  },
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

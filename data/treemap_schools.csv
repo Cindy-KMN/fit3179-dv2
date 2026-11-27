@@ -1,0 +1,17 @@
+id,parent,size,sector,type
+All schools,,,,
+Government,All schools,,Government,
+Catholic,All schools,,Catholic,
+Independent,All schools,,Independent,
+Catholic Combined,Catholic,167,Catholic,Combined
+Catholic Primary,Catholic,1231,Catholic,Primary
+Catholic Secondary,Catholic,312,Catholic,Secondary
+Catholic Special,Catholic,48,Catholic,Special
+Government Combined,Government,508,Government,Combined
+Government Primary,Government,4806,Government,Primary
+Government Secondary,Government,1080,Government,Secondary
+Government Special,Government,343,Government,Special
+Independent Combined,Independent,766,Independent,Combined
+Independent Primary,Independent,196,Independent,Primary
+Independent Secondary,Independent,68,Independent,Secondary
+Independent Special,Independent,148,Independent,Special

@@ -1,0 +1,475 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Tile-grid map of Australia: every state is one tile showing the split of students by school type (2025)",
+  "width": "container",
+  "height": 340,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/tile_map.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "share": "number",
+        "x0": "number",
+        "x1": "number",
+        "y0": "number",
+        "y1": "number",
+        "nongov": "number",
+        "cx": "number",
+        "cy": "number"
+      }
+    }
+  },
+  "layer": [
+    {
+      "transform": [
+        {
+          "filter": "datum.sector == 'Government'"
+        },
+        {
+          "calculate": "datum.cx + 0.92",
+          "as": "cx2"
+        },
+        {
+          "calculate": "datum.cy + 0.05",
+          "as": "ct"
+        },
+        {
+          "calculate": "datum.cy + 0.95",
+          "as": "cb"
+        }
+      ],
+      "mark": {
+        "type": "rect",
+        "fill": "#f4f1e9",
+        "cornerRadius": 6
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "field": "cx"
+        },
+        "x2": {
+          "field": "cx2"
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "field": "ct"
+        },
+        "y2": {
+          "field": "cb"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "#f4f1e9",
+        "strokeWidth": 1.5,
+        "opacity": 1
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "field": "x0"
+        },
+        "x2": {
+          "field": "x1"
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "field": "y0"
+        },
+        "y2": {
+          "field": "y1"
+        },
+        "color": {
+          "field": "sector",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Government",
+              "Catholic",
+              "Independent"
+            ],
+            "range": [
+              "#257de0",
+              "#f47230",
+              "#00b894"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom",
+            "direction": "horizontal",
+            "symbolSize": 140
+          }
+        },
+        "tooltip": [
+          {
+            "field": "state",
+            "title": "State"
+          },
+          {
+            "field": "sector",
+            "title": "Type"
+          },
+          {
+            "field": "share",
+            "title": "Share of students",
+            "format": ".1%"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.sector == 'Government'"
+        },
+        {
+          "calculate": "datum.cx + 0.05",
+          "as": "lx"
+        },
+        {
+          "calculate": "datum.cy + 0.27",
+          "as": "ly"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 15,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "field": "lx"
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "field": "ly"
+        },
+        "text": {
+          "field": "state"
+        },
+        "color": {
+          "value": "#191919"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.sector == 'Government'"
+        },
+        {
+          "calculate": "datum.cx + 0.05",
+          "as": "lx"
+        },
+        {
+          "calculate": "datum.cy + 0.84",
+          "as": "ly"
+        },
+        {
+          "calculate": "datum.nongov + '% non-government'",
+          "as": "lab"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 11.5
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "field": "lx"
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "field": "ly"
+        },
+        "text": {
+          "field": "lab"
+        },
+        "color": {
+          "value": "#5b5b5b"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0.04,
+            "y": 2.2,
+            "t": "Highest non-government share: ACT, 41%",
+            "w": "bold"
+          },
+          {
+            "x": 0.04,
+            "y": 2.5,
+            "t": "Lowest: Northern Territory, 28%",
+            "w": "bold"
+          },
+          {
+            "x": 0.04,
+            "y": 3.0,
+            "t": "In every state, 59% to 72% of students",
+            "w": "normal"
+          },
+          {
+            "x": 0.04,
+            "y": 3.3,
+            "t": "are in government schools.",
+            "w": "normal"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.w == 'bold'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#191919"
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "field": "x"
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "field": "y"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    },
+    {
+      "data": {
+        "values": [
+          {
+            "x": 0.04,
+            "y": 2.2,
+            "t": "Highest non-government share: ACT, 41%",
+            "w": "bold"
+          },
+          {
+            "x": 0.04,
+            "y": 2.5,
+            "t": "Lowest: Northern Territory, 28%",
+            "w": "bold"
+          },
+          {
+            "x": 0.04,
+            "y": 3.0,
+            "t": "In every state, 59% to 72% of students",
+            "w": "normal"
+          },
+          {
+            "x": 0.04,
+            "y": 3.3,
+            "t": "are in government schools.",
+            "w": "normal"
+          }
+        ]
+      },
+      "transform": [
+        {
+          "filter": "datum.w == 'normal'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "fontSize": 13,
+        "fontWeight": "normal",
+        "color": "#191919"
+      },
+      "encoding": {
+        "x": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "nice": false,
+            "zero": false
+          },
+          "field": "x"
+        },
+        "y": {
+          "type": "quantitative",
+          "axis": null,
+          "scale": {
+            "domain": [
+              0,
+              4
+            ],
+            "reverse": true,
+            "nice": false,
+            "zero": false
+          },
+          "field": "y"
+        },
+        "text": {
+          "field": "t"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

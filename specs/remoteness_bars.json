@@ -1,0 +1,205 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Share of students in government and non-government schools in each remoteness area (2025)",
+  "width": "container",
+  "height": 260,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/remoteness_share.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "share": "number",
+        "fte": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "stack": "share",
+      "groupby": [
+        "remoteness"
+      ],
+      "sort": [
+        {
+          "field": "affiliation",
+          "order": "ascending"
+        }
+      ],
+      "as": [
+        "s0",
+        "s1"
+      ]
+    },
+    {
+      "calculate": "(datum.s0 + datum.s1) / 2",
+      "as": "mid"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "remoteness",
+      "type": "nominal",
+      "sort": [
+        "Major Cities",
+        "Inner Regional",
+        "Outer Regional",
+        "Remote",
+        "Very Remote"
+      ],
+      "axis": {
+        "title": null,
+        "domain": false,
+        "ticks": false,
+        "labelFontSize": 13
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "white",
+        "strokeWidth": 2,
+        "height": {
+          "band": 0.8
+        }
+      },
+      "encoding": {
+        "x": {
+          "field": "s0",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              0,
+              1
+            ]
+          },
+          "axis": {
+            "format": "%",
+            "title": "Share of students (full-time equivalent)",
+            "values": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ]
+          }
+        },
+        "x2": {
+          "field": "s1"
+        },
+        "color": {
+          "field": "affiliation",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Government",
+              "Non-government"
+            ],
+            "range": [
+              "#257de0",
+              "#4a5568"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolSize": 140
+          }
+        },
+        "tooltip": [
+          {
+            "field": "remoteness",
+            "title": "Area"
+          },
+          {
+            "field": "affiliation",
+            "title": "Type"
+          },
+          {
+            "field": "share",
+            "title": "Share",
+            "format": ".1%"
+          },
+          {
+            "field": "fte",
+            "title": "Students (FTE)",
+            "format": ","
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "x": {
+          "field": "mid",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "share",
+          "type": "quantitative",
+          "format": ".0%"
+        },
+        "color": {
+          "value": "white"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

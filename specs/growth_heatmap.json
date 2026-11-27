@@ -1,0 +1,189 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "How much each state and school type grew between 2015 and 2025",
+  "width": "container",
+  "height": 330,
+  "autosize": {
+    "type": "fit",
+    "contains": "padding"
+  },
+  "data": {
+    "url": "data/growth.csv"
+  },
+  "transform": [
+    {
+      "calculate": "datum.state == 'AUS' ? 'Australia' : datum.state",
+      "as": "place"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "sector",
+      "type": "nominal",
+      "sort": [
+        "Government",
+        "Catholic",
+        "Independent"
+      ],
+      "axis": {
+        "orient": "top",
+        "title": null,
+        "labelAngle": 0,
+        "labelFontSize": 13,
+        "domain": false,
+        "ticks": false
+      }
+    },
+    "y": {
+      "field": "place",
+      "type": "nominal",
+      "sort": [
+        "Australia",
+        "NSW",
+        "VIC",
+        "QLD",
+        "SA",
+        "WA",
+        "TAS",
+        "NT",
+        "ACT"
+      ],
+      "axis": {
+        "title": null,
+        "labelFontSize": 13,
+        "domain": false,
+        "ticks": false
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "stroke": "white",
+        "strokeWidth": 2
+      },
+      "encoding": {
+        "color": {
+          "field": "growth",
+          "type": "quantitative",
+          "scale": {
+            "domain": [
+              -15,
+              0,
+              40
+            ],
+            "range": [
+              "#ec4647",
+              "#efefef",
+              "#257de0"
+            ],
+            "clamp": true
+          },
+          "legend": {
+            "title": "Change in students, 2015 to 2025 (%)",
+            "orient": "bottom",
+            "gradientLength": 260,
+            "values": [
+              -15,
+              0,
+              20,
+              40
+            ]
+          }
+        },
+        "tooltip": [
+          {
+            "field": "place",
+            "title": "State"
+          },
+          {
+            "field": "sector",
+            "title": "Type"
+          },
+          {
+            "field": "s2015",
+            "title": "Students 2015",
+            "format": ","
+          },
+          {
+            "field": "s2025",
+            "title": "Students 2025",
+            "format": ","
+          },
+          {
+            "field": "growth",
+            "title": "Change (%)",
+            "format": "+.1f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "fontSize": 13,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "text": {
+          "field": "growth",
+          "type": "quantitative",
+          "format": "+.0f"
+        },
+        "color": {
+          "condition": {
+            "test": "datum.growth > 22 || datum.growth < -9",
+            "value": "white"
+          },
+          "value": "#191919"
+        }
+      }
+    }
+  ],
+  "config": {
+    "font": "'Source Sans 3', system-ui, sans-serif",
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelColor": "#5b5b5b",
+      "titleColor": "#5b5b5b",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "titleFontWeight": "normal",
+      "domainColor": "#c9c5ba",
+      "tickColor": "#c9c5ba",
+      "gridColor": "#e6e2d9"
+    },
+    "legend": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 12,
+      "titleFontSize": 12,
+      "labelColor": "#191919",
+      "titleColor": "#5b5b5b",
+      "symbolType": "circle",
+      "titleFontWeight": "normal"
+    },
+    "header": {
+      "labelFont": "'Source Sans 3', system-ui, sans-serif",
+      "titleFont": "'Source Sans 3', system-ui, sans-serif",
+      "labelFontSize": 13,
+      "labelColor": "#191919",
+      "labelFontWeight": "bold"
+    },
+    "text": {
+      "font": "'Source Sans 3', system-ui, sans-serif"
+    },
+    "range": {
+      "category": [
+        "#257de0",
+        "#f47230",
+        "#00b894"
+      ]
+    }
+  }
+}

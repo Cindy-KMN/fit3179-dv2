@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three kinds of school: how Australia's schools are spread out and how they are changing</title>
+  <meta name="description" content="An interactive look at Australian government, Catholic and independent schools: where they are, how big they are and how the mix has changed. Made for Malaysian students at Monash.">
+  <meta name="author" content="Khin Myat Noee">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='16' r='6' fill='%23257de0'/%3E%3Ccircle cx='17' cy='16' r='6' fill='%23f47230'/%3E%3Ccircle cx='25' cy='16' r='6' fill='%2300b894'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="lib/vega.min.js"></script>
+  <script src="lib/vega-lite.min.js"></script>
+  <script src="lib/vega-embed.min.js"></script>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>FIT3179 Data Visualisation 2 &middot; Monash University</p>
+    <h1>Three kinds of school: who goes where in Australia</h1>
+    <p class="dek">Walk into an Australian classroom and you could be in a government, Catholic or independent school. This page shows where each kind of school is, how big it is, and how the mix has been shifting. It is written for Malaysian students at Monash who are new to the Australian school system.</p>
+    <p class="byline">By Khin Myat Noee &middot; 27 November 2026 &middot; Data: Australian Bureau of Statistics (ABS) and ACARA, 2025</p>
+    <ul class="stats">
+      <li><strong>4.16 million</strong><span>students in 2025</span></li>
+      <li><strong>9,673</strong><span>schools in 2025</span></li>
+      <li><strong>37.2%</strong><span>of students attend a non-government school, up from 33.1% in 2006</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+<section id="types">
+  <p class="kicker">Start here</p>
+  <h2>Australia has three kinds of school</h2>
+  <p class="lede">If you went to school in Malaysia, you probably know the difference between a government school and a private one. Australia uses a three-way split instead. The statistics office groups schools by who runs them. We will use these three colours all the way down the page.</p>
+
+  <div class="types">
+    <div class="type-card gov">
+      <h3>Government</h3>
+      <p>Run by each state or territory's education department. Open to local students.</p>
+    </div>
+    <div class="type-card cath">
+      <h3>Catholic</h3>
+      <p>Run by the Catholic church's education system. It is the largest group outside the government sector.</p>
+    </div>
+    <div class="type-card ind">
+      <h3>Independent</h3>
+      <p>All other non-government schools, such as schools run by other religious groups or by their own school board.</p>
+    </div>
+  </div>
+  <p class="lede"><b>Non-government</b> means Catholic and independent schools together.</p>
+
+  <div class="grid-2 wide-right">
+    <figure class="card">
+      <h3>If 100 students lined up</h3>
+      <p class="chart-sub">Each square is one in every 100 students in Australia, 2025.</p>
+      <div class="chart center" id="c-waffle" data-spec="specs/waffle.json" role="img" aria-label="Waffle chart: of every 100 Australian students in 2025, 63 attend government schools, 20 Catholic schools and 17 independent schools."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> 63 of every 100 students are in government schools. Catholic schools teach 20 and independent schools teach 17.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 42b (full-time and part-time students); squares rounded to whole numbers. <a href="specs/waffle.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>The same country, counted in schools</h3>
+      <p class="chart-sub">Each block is a group of schools. Bigger block = more schools. 9,673 schools in 2025.</p>
+      <div class="chart" id="c-treemap" data-spec="specs/school_treemap.json" role="img" aria-label="Treemap of 9,673 Australian schools by type and level. Government primary schools are the biggest block with 4,806 schools."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> government schools are 70% of all schools (6,737). Most independent schools (766 of 1,178) are <i>combined</i> schools, which teach both primary and secondary years in one place. Special schools are for students with extra learning needs.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 35b. Hover over a block for the exact number. <a href="specs/school_treemap.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="states">
+  <p class="kicker">Across the states</p>
+  <h2>How many students choose a non-government school depends on the state</h2>
+  <p class="lede">Australia has six states and two territories. The map shows the share of students at a Catholic or independent school. Drag the slider to go back in time, then compare the same states in the tile map, where every state is the same size so small places such as the ACT are easy to see.</p>
+
+  <div class="grid-2">
+    <figure class="card">
+      <h3>Share of students in non-government schools</h3>
+      <p class="chart-sub">Darker blue = more students in Catholic and independent schools.</p>
+      <div class="chart" id="c-choropleth" data-spec="specs/choropleth_nongov.json" role="img" aria-label="Map of Australia coloured by the share of students in non-government schools in each state, with a year slider from 2006 to 2025."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> in 2025 the ACT (41%) and South Australia (39%) are the highest. The Northern Territory (28%) is the lowest. Move the slider back to 2006: Tasmania has climbed the most (27% to 35%), while the ACT has hardly moved (41% in both years).</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 42b, own calculation. The ACT is tiny, so its label sits to the right. <a href="specs/choropleth_nongov.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Who teaches the students in each state?</h3>
+      <p class="chart-sub">Every state as one tile, laid out roughly like the map. Each bar is 100% of the state's students (2025).</p>
+      <div class="chart" id="c-tile" data-spec="specs/tile_map.json" role="img" aria-label="Tile map of Australian states. Each tile shows a bar split into government, Catholic and independent shares of students in 2025."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> the blue part (government) is between 59% and 72% in every state. The orange and green parts show how the non-government share is split between Catholic and independent schools.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 42b. Tile positions are a simplified layout, not exact geography. Hover over a bar for the exact share. <a href="specs/tile_map.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="places">
+  <p class="kicker">On the map</p>
+  <h2>Every school in Australia, one dot each</h2>
+  <p class="lede">There are almost 9,700 dots below. Click a name in the legend to see only that kind of school, and click it again to bring everyone back.</p>
+
+  <figure class="card">
+    <h3>Where the schools are</h3>
+    <p class="chart-sub">Each dot is a school, coloured by type. Hover over a dot to see its name and number of students.</p>
+    <div class="chart" id="c-dotmap" data-spec="specs/school_map.json" role="img" aria-label="Dot map of about 9,700 Australian schools coloured by government, Catholic or independent. Most dots are along the east, south-east and south-west coasts."><p class="loading">Loading chart&hellip;</p></div>
+    <figcaption>
+      <span class="notice"><b>What to notice:</b> schools follow people. Most dots hug the south-east, east and south-west coasts, while the huge middle and north are almost empty. Independent schools (green) crowd into the big cities: 67% of them are in Major Cities, against 55% of all schools.</span>
+      <p class="meta">Source: ACARA, School Location 2025 and School Profile 2025. Distant islands such as Christmas Island are left off so the mainland can fill the map. <a href="specs/school_map.json">Chart JSON</a></p>
+    </figcaption>
+  </figure>
+
+  <div class="grid-2 wide-left">
+    <figure class="card">
+      <h3>Zoom in: schools around Melbourne</h3>
+      <p class="chart-sub">Monash's Clayton campus is the diamond in the south-east of the city.</p>
+      <div class="chart center scroll" id="c-melbourne" data-spec="specs/melbourne_map.json" role="img" aria-label="Zoomed dot map of schools around Melbourne with the Monash Clayton campus and Melbourne CBD marked."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> the empty patch just below the city centre is Port Phillip Bay. There is a thick bunch of green (independent) dots in the inner south-east, between the city and Clayton.</span>
+        <p class="meta">Source: ACARA, School Location 2025. Campus and CBD positions are approximate. Click the legend to isolate one type. <a href="specs/melbourne_map.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Around Melbourne, in numbers</h3>
+      <p class="chart-sub">The zoom window holds 1,560 schools.</p>
+      <p>About 66% of these schools are government, 22% are Catholic and 12% are independent.</p>
+      <p>Across all of Australia, 70% of schools in ACARA's list are government, 18% are Catholic and 13% are independent. So in Melbourne, Catholic schools are a little more common than in the country as a whole.</p>
+      <p class="meta">Source: ACARA School Profile 2025 and School Location 2025, own count of schools inside the zoom window (Victoria, between 37.2 and 38.5 degrees south and 144.2 and 145.9 degrees east).</p>
+    </figure>
+  </div>
+</section>
+
+<section id="size">
+  <p class="kicker">Big and small</p>
+  <h2>A school is not just a school: sizes are very different</h2>
+  <p class="lede">The first chart uses a "box plot". For each group of schools, the coloured box holds the middle half of schools when they are lined up from smallest to biggest. The white line inside is the <b>median</b>, the school right in the middle. Dots above the box are unusually big schools.</p>
+
+  <div class="grid-2 wide-left">
+    <figure class="card">
+      <h3>How many students does a typical school have?</h3>
+      <p class="chart-sub">Number of students at each school, by level and type (2025). Each panel has its own scale.</p>
+      <div class="chart center scroll" id="c-boxplot" data-spec="specs/school_boxplot.json" role="img" aria-label="Box plots of school size for primary, secondary and combined schools, split by government, Catholic and independent."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> the typical independent primary school is small (about 100 students) next to a government or Catholic one (about 260). It flips for combined schools: the typical government one has about 160 students, while Catholic (about 990) and independent (about 730) ones are much bigger.</span>
+        <p class="meta">Source: ACARA, School Profile 2025 (special schools left out). The scale is different in each panel. <a href="specs/school_boxplot.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Government vs non-government</h3>
+      <p class="chart-sub">Share of schools in each size band (2025). Pick a level with the buttons below the chart.</p>
+      <div class="chart" id="c-butterfly" data-spec="specs/school_size_butterfly.json" role="img" aria-label="Butterfly chart comparing the share of government and non-government schools in each size band, with buttons to switch between primary, secondary and combined schools."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> among secondary schools, a third of government schools (34%) have more than 1,000 students, and so do non-government ones (34%). But 8% of non-government secondary schools have under 100 students, against 1% of government ones. Switch to <i>Primary</i>: 26% of government primary schools have fewer than 100 students, against 19% of non-government ones.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 36a. Each side adds up to 100%. <a href="specs/school_size_butterfly.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section id="remote">
+  <p class="kicker">Far from the city</p>
+  <h2>Out in the country, almost every school is a government school</h2>
+  <p class="lede">The ABS sorts every place into five zones based on how far people have to travel to reach services such as shops and hospitals: <b>Major Cities, Inner Regional, Outer Regional, Remote</b> and <b>Very Remote</b>. The map shows only the last two. Bigger circles are bigger schools.</p>
+
+  <div class="grid-2 wide-left">
+    <figure class="card">
+      <h3>Schools in Remote and Very Remote Australia</h3>
+      <p class="chart-sub">603 schools, with about 74,000 students in total. Circle area shows the number of students.</p>
+      <div class="chart" id="c-remote" data-spec="specs/remote_map.json" role="img" aria-label="Proportional symbol map of 603 schools in Remote and Very Remote Australia, sized by number of students and coloured by type."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> 491 of these 603 schools (81%) are government schools. The typical remote school is tiny: the median is 58 students, compared with 308 for all schools in ACARA's list.</span>
+        <p class="meta">Source: ACARA, School Profile 2025 and School Location 2025. <a href="specs/remote_map.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>The non-government share shrinks with distance</h3>
+      <p class="chart-sub">Share of students by remoteness zone (2025, full-time equivalent).</p>
+      <div class="chart" id="c-remotebars" data-spec="specs/remoteness_bars.json" role="img" aria-label="Stacked bar chart: non-government share of students falls from 38% in Major Cities to 12% in Very Remote areas."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> 38% of students in the Major Cities go to a non-government school. That falls to 31% in Outer Regional, 24% in Remote and just 12% in Very Remote areas.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 46a. "Full-time equivalent" counts a part-time student as a fraction of a full-time one. <a href="specs/remoteness_bars.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section id="change">
+  <p class="kicker">Over time</p>
+  <h2>The mix has been tilting toward independent schools</h2>
+  <p class="lede">The charts in this section compare each group with its own starting point. A value of <b>100</b> means "same as the start year". A value of 150 means 50% more.</p>
+
+  <div class="grid-2 wide-left">
+    <figure class="card">
+      <h3>Student numbers since 2006</h3>
+      <p class="chart-sub">Index: each type's student numbers in 2006 = 100.</p>
+      <div class="chart" id="c-growth" data-spec="specs/sector_growth.json" role="img" aria-label="Line chart of student numbers by school type from 2006 to 2025, indexed to 2006. Independent schools rose 62 per cent, Catholic 22 per cent and government 15 per cent."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> independent schools have 62% more students than in 2006. Catholic schools are up 22% and government schools 15%. Government growth went flat after about 2020.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 42b, own calculation. <a href="specs/sector_growth.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+
+    <figure class="card">
+      <h3>Growth by state, 2015 to 2025</h3>
+      <p class="chart-sub">Change in the number of students (%). Blue = more students, red = fewer.</p>
+      <div class="chart" id="c-heatmap" data-spec="specs/growth_heatmap.json" role="img" aria-label="Heatmap of percentage change in students between 2015 and 2025 for each state and school type. Independent schools grew the most in most states."><p class="loading">Loading chart&hellip;</p></div>
+      <figcaption>
+        <span class="notice"><b>What to notice:</b> across Australia, independent schools grew by 33% in these ten years, Catholic by 9% and government by 7%. Tasmania's government schools lost students (down 8%), and so did independent schools in the Northern Territory (down 9%). Small states and territories can swing a lot because the numbers are small.</span>
+        <p class="meta">Source: ABS, Schools 2025, Table 42b, own calculation. Hover over a cell for the student counts. <a href="specs/growth_heatmap.json">Chart JSON</a></p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <figure class="card">
+    <h3>Are there more schools, or just bigger schools?</h3>
+    <p class="chart-sub">Number of schools by level and type. Index: 2010 = 100, so a line above 100 means more schools than in 2010. Each panel has its own scale.</p>
+    <div class="chart center scroll" id="c-multiples" data-spec="specs/school_counts_small_multiples.json" role="img" aria-label="Four small line charts showing how the number of primary, secondary, combined and special schools changed between 2010 and 2025 for government, Catholic and independent schools."><p class="loading">Loading chart&hellip;</p></div>
+    <figcaption>
+      <span class="notice"><b>What to notice:</b> the number of primary schools is almost flat for government and Catholic, and the number of independent primary schools fell by about a fifth (248 to 196). More combined schools opened (independent up 20%, Catholic up 13%), and special schools grew fast: from 55 to 148 independent ones. The ABS data does not say why.</span>
+      <p class="meta">Source: ABS, Schools 2025, Table 35b, own calculation. Small counts, such as independent special schools, change quickly. <a href="specs/school_counts_small_multiples.json">Chart JSON</a></p>
+    </figcaption>
+  </figure>
+</section>
+
+
+<section id="takeaways">
+  <p class="kicker">So what?</p>
+  <h2>Four things to remember</h2>
+  <ol class="takeaways">
+    <li><b>Government schools are still the majority.</b> 63 of every 100 students and 70% of all schools are government.</li>
+    <li><b>Independent schools are growing fastest.</b> Between 2015 and 2025 their student numbers grew by 33%, against 9% for Catholic and 7% for government schools.</li>
+    <li><b>Where you live matters.</b> The share of students in non-government schools goes from 38% in Major Cities down to 12% in Very Remote areas, and from 41% in the ACT down to 28% in the Northern Territory.</li>
+    <li><b>Sizes differ a lot.</b> A typical combined school has about 160 students if it is government but 730 to 990 if it is independent or Catholic. A typical remote school has just 58.</li>
+  </ol>
+</section>
+
+</main>
+
+<div class="about">
+  <div class="about-inner">
+    <h2>About this visualisation</h2>
+    <div class="cols">
+      <div>
+        <h3>Domain, why and who</h3>
+        <p><b>Domain:</b> school education in Australia. <b>Why:</b> to help people understand how the Australian school system is split between government, Catholic and independent schools, where those schools are, and how that has changed. <b>Who:</b> Malaysian students at Monash University who are new to Australia and may have only known a government/private school split.</p>
+        <h3>What (the data)</h3>
+        <p>Two sources, both official. (1) <b>ACARA</b>, the national schools authority: <i>School Location 2025</i> (every school's position and remoteness zone) and <i>School Profile 2025</i> (students at each school). (2) <b>ABS</b>, <i>Schools, 2025</i>: Tables 35b, 36a, 42b and 46a for school and student counts by state and year. State outlines come from a simplified public boundary file. Each file was cleaned, joined and summarised with a script. No figures were invented: shares, growth rates and medians are calculated from these files.</p>
+        <h3>How (the design)</h3>
+        <p>Maps show <i>where</i>: a choropleth (colour by state), a tile-grid map, a dot map, a zoomed dot map and a proportional-symbol map. A waffle chart and a treemap show <i>how much</i>. A box plot and a butterfly chart <i>compare</i> sizes. An indexed line chart, heatmap and small multiples show <i>change</i> over time. Colour means the same thing everywhere: blue is government, orange Catholic and green independent. Hover over any mark for exact numbers.</p>
+      </div>
+      <div>
+        <h3>Data sources</h3>
+        <ul>
+          <li>ABS, <a href="https://www.abs.gov.au/statistics/people/education/schools/2025">Schools, 2025</a> (released 5 March 2026). Tables 35b, 36a, 42b, 46a. &copy; Commonwealth of Australia.</li>
+          <li>ACARA, <a href="https://acara.edu.au/contact-us/acara-data-access">Data Access Program</a>: School Profile 2025 and School Location 2025, used under the My School terms of use.</li>
+          <li>State boundaries: <a href="https://github.com/tonywr71/GeoJson-Data">GeoJson-Data</a> by tonywr71 on GitHub (simplified outline of Australian states and territories).</li>
+          <li>Monash Clayton and Melbourne CBD positions are approximate points added by the author.</li>
+        </ul>
+        <h3>Data notes</h3>
+        <ul>
+          <li>ACARA's school list and the ABS tables are counted slightly differently (ACARA: 9,698 schools with a position and student numbers; ABS: 9,673), so small differences between charts are expected.</li>
+          <li>The ABS counts Catholic independent schools as Catholic. ACARA may label them differently, so the dot maps show a slightly higher independent share than the ABS tables.</li>
+          <li>The ABS randomly adjusts small numbers to protect privacy.</li>
+          <li>Schools on distant territories (such as Christmas Island) are left off the maps.</li>
+        </ul>
+        <h3>Tools, AI use and author</h3>
+       <p>Charts are built with <a href="https://vega.github.io/vega-lite/">Vega-Lite</a> and Vega (the JSON for each chart is in the <a href="specs/">specs</a> folder and the cleaned data is in the <a href="data/">data</a> folder). The chart specifications were created with the help of an AI assistant, and AI was used to help read the data. The rest of the work was done by me. Fonts: Fraunces and Source Sans 3 from Google Fonts.</p>
+<p class="fine">Author: Khin Myat Noee &middot; Date: 27 November 2026 &middot; Created for FIT3179 Data Visualisation 2, Monash University.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
